@@ -147,9 +147,10 @@ int main() {
     //       printf("%d: %d\n", i, countedIDS[i]);
     // }
 
-    int mult = bottomIDmult(countedIDS);
-    printf("multiplication= %d\n",mult);
-
+    int mult = topIDMULT(countedIDS);
+    int mult2 = bottomIDmult(countedIDS);
+    printf("multiplication top= %d\n",mult);
+    printf("multiplication bottom= %d\n",mult2);
 
     free(countedIDS);
     free(IDS);
