@@ -1,0 +1,139 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+
+const int MAX_INPUT=20022;
+
+char* readfile(FILE* fptr,int* sizeptr){
+char *ptr = malloc(sizeof(char) *MAX_INPUT);
+    if (ptr == NULL) {
+            printf("Memory allocation failed\n");
+            return NULL;
+        }
+    int i=0;
+
+
+    while (i < MAX_INPUT){
+    int result =fscanf(fptr,"%c",&ptr[i]);
+
+    if (result == -1){
+        *sizeptr = i;
+
+
+        break;
+    }
+    if (result == 0){
+        free(ptr);
+        *sizeptr = 0;
+        return NULL;
+    }
+    i++;
+    }
+    *sizeptr = i;
+    return ptr;
+}
+
+int* formatfile(char* unformattedData,int* sizeptr,int* columnsize,int* rowsize){
+    int notalreadyflagged=1;
+
+
+    for (int i=0;i<*sizeptr;i++){
+
+        if (unformattedData[i]=='\n'&&notalreadyflagged){
+            notalreadyflagged=0;
+            *columnsize = i;
+        }
+        if (unformattedData[i]=='\n'){
+            *rowsize += 1;
+        }
+
+
+    }
+
+    int *Data = malloc((sizeof(int) * *columnsize * *rowsize));
+    if (Data == NULL) {
+            printf("Memory allocation failed\n");
+            return NULL;
+        }
+    int j = 0;
+    for (int i=0;i<*sizeptr;i++){
+
+        if (unformattedData[i]!='\n'){
+            switch (unformattedData[i]) {
+                case '.':
+                    Data[j] = 0;
+                    break;
+                case '#':
+                    Data[j] = 1;
+                    break;
+
+            }
+
+            j++;
+        }
+
+
+    }
+    *sizeptr =j;
+    return Data;
+
+}
+
+int countsquares(int* forest,int* rows,int* colums,int* size){
+    int squares=0;for (int r = 0; r < *rows; r++){
+            for (int c = 0; c < *colums; c++){
+                if (forest[r * *colums + c] == 1){
+                    for (int j = 1; r+(j)<*rows&&c+(j)<*colums; j++){
+                        if (forest[r* *colums+(c+j)] && forest[(j+r)* *colums+(c)] && forest[(j+r)* *colums+(c+j)]){
+                            squares++;
+                        }
+                    }
+                }
+            }
+        }
+        return squares;
+
+
+}
+
+
+
+int main(){
+
+    FILE* fptr;
+    int size =0;
+    int columnsize=0;
+    int rowsize=0;
+
+
+    fptr = fopen("3.txt", "r");
+
+    // checking if the file is
+    // opened successfully
+    if (fptr == NULL) {
+        printf("The file is not opened.\n");
+    }else {
+    char* CHARS =    readfile(fptr,&size);
+    if (CHARS==NULL){
+        fclose(fptr);
+        return -1;
+    }else{
+        int* result = formatfile(CHARS,&size,&columnsize,&rowsize);
+        printf("columnsize: %i\nrowsize: %i\n",columnsize,rowsize);
+
+        // for (int i =0;i<size;i++){
+        //     printf("%i",result[i]);
+        // }printf("\n");
+        //
+        int squares =countsquares(result, &rowsize, &columnsize, &rowsize);
+        printf("squares:%i\n",squares);
+           free(result);
+
+    }
+    free(CHARS);
+
+    fclose(fptr);
+
+}
+return 0;
+}
