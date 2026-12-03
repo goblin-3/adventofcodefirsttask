@@ -105,13 +105,7 @@ int helper(int *forest, int rows, int cols, int r, int c){
         return 0;
     }
 
-
-
-
 }
-
-
-
 
 int thecoolercountsquares(int* forest,int* rows,int* colums,int* size){
     int squares=0;
