@@ -97,6 +97,48 @@ int countsquares(int* forest,int* rows,int* colums,int* size){
 }
 
 
+int helper(int *forest, int rows, int cols, int r, int c){
+//int result =0;
+    if ( r>=0 && r<rows &&c>=0 &&c<cols){
+        return forest[r * cols + c] == 1;
+    } else {
+        return 0;
+    }
+
+
+
+
+}
+
+
+
+
+int thecoolercountsquares(int* forest,int* rows,int* colums,int* size){
+    int squares=0;
+    for (int r = 0; r < *rows; r++){            // every row
+        for (int c = 0; c < *colums; c++){        // every column
+            if (helper(forest, *rows, *colums, r, c)){   // is it a tree?
+                for (int a = 1; a < *colums; a++){      //nested loops now check if square using vectors
+                    for (int b = 0; b < *rows; b++){
+                        if (helper(forest, *rows, *colums, r + b, c + a) && helper(forest, *rows, *colums, r + b+ a, c + a-b) && helper(forest, *rows, *colums, r + a, c - b)){
+                            squares++;
+                        }
+                    }
+                }
+
+
+
+
+            }
+        }
+    }
+        return squares;
+
+
+}
+
+
+
 
 int main(){
 
@@ -127,6 +169,11 @@ int main(){
         //
         int squares =countsquares(result, &rowsize, &columnsize, &rowsize);
         printf("squares:%i\n",squares);
+        int squares2 = thecoolercountsquares(result, &rowsize, &columnsize, &size);
+        printf("squares2:%i\n", squares2);
+
+
+
            free(result);
 
     }
