@@ -2,10 +2,20 @@
 #include <stdlib.h>
 
 
-const int MAX_INPUT=20022;
+//const int MAX_INPUT=20022;
 
 char* readfile(FILE* fptr,int* sizeptr){
-char *ptr = malloc(sizeof(char) *MAX_INPUT);
+long filesize ;
+
+    if (!fseek(fptr,0  ,SEEK_END)){
+        filesize =ftell(fptr);
+        if (filesize==-1){return NULL;}
+        rewind(fptr);
+    }else {
+        return NULL;
+    }
+
+char *ptr = malloc(sizeof(char) * filesize);
     if (ptr == NULL) {
             printf("Memory allocation failed\n");
             return NULL;
@@ -13,7 +23,7 @@ char *ptr = malloc(sizeof(char) *MAX_INPUT);
     int i=0;
 
 
-    while (i < MAX_INPUT){
+    while (i < filesize){
     int result =fscanf(fptr,"%c",&ptr[i]);
 
     if (result == -1){
@@ -79,7 +89,7 @@ int* formatfile(char* unformattedData,int* sizeptr,int* columnsize,int* rowsize)
 
 }
 
-int countsquares(int* forest,int* rows,int* colums,int* size){
+int countsquares(int* forest,int* rows,int* colums){
     int squares=0;for (int r = 0; r < *rows; r++){
             for (int c = 0; c < *colums; c++){
                 if (forest[r * *colums + c] == 1){
@@ -107,7 +117,7 @@ int helper(int *forest, int rows, int cols, int r, int c){
 
 }
 
-int thecoolercountsquares(int* forest,int* rows,int* colums,int* size){
+int thecoolercountsquares(int* forest,int* rows,int* colums){
     int squares=0;
     for (int r = 0; r < *rows; r++){            // every row
         for (int c = 0; c < *colums; c++){        // every column
@@ -150,20 +160,24 @@ int main(){
         printf("The file is not opened.\n");
     }else {
     char* CHARS =    readfile(fptr,&size);
+       fclose(fptr);
     if (CHARS==NULL){
-        fclose(fptr);
         return -1;
     }else{
         int* result = formatfile(CHARS,&size,&columnsize,&rowsize);
+        free(CHARS);
+        if (result==NULL){
+            return -1;
+        }
         printf("columnsize: %i\nrowsize: %i\n",columnsize,rowsize);
 
         // for (int i =0;i<size;i++){
         //     printf("%i",result[i]);
         // }printf("\n");
         //
-        int squares =countsquares(result, &rowsize, &columnsize, &rowsize);
+        int squares =countsquares(result, &rowsize, &columnsize);
         printf("squares:%i\n",squares);
-        int squares2 = thecoolercountsquares(result, &rowsize, &columnsize, &size);
+        int squares2 = thecoolercountsquares(result, &rowsize, &columnsize);
         printf("squares2:%i\n", squares2);
 
 
@@ -171,9 +185,9 @@ int main(){
            free(result);
 
     }
-    free(CHARS);
 
-    fclose(fptr);
+
+
 
 }
 return 0;
