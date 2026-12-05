@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 use std::fs;
-
+//i know jack all about rust so there was heavy LLM help with syntax
 #[derive(Debug)]
 enum Button {
     Append(u64),
