@@ -1,3 +1,7 @@
 *.out
 test_helper
 test_helper.c
+# Rust
+target/
+*.lock
+*.toml

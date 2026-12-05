@@ -100,7 +100,7 @@ int helper(int* line, int len, int p) {
     for (int i = 0; i < len; i++) {
             if (line[i] == UNKNOWN) continue;
             for (int j = i + p; j < len; j += p) {
-                if (line[j]!=UNKNOWN&&line[j]!=line[i]){return 0;;}
+                if (line[j]!=UNKNOWN&&line[j]!=line[i]){return 0;}
             }
         }
     return 1;
